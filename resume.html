@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Rachmad Akbar — Freelance Digital Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+       ============================================================ */
+    :root {
+      --c-primary: #0F172A;
+      --c-secondary: #334155;
+      --c-muted: #64748B;
+      --c-accent: #1E40AF;
+      --c-accent-light: #DBEAFE;
+      --c-border: #CBD5E1;
+      --c-border-light: #E2E8F0;
+      --c-bg: #FFFFFF;
+
+      --ff-heading: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      --ff-body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+
+      --fs-name: 22px;
+      --fs-title: 11.5px;
+      --fs-section: 10px;
+      --fs-body: 9.3px;
+      --fs-small: 8.5px;
+
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 20px;
+      --sp-6: 24px;
+
+      --page-py: 32px;
+      --page-px: 40px;
+    }
+
+    /* ============================================================
+       RESET
+       ============================================================ */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: var(--ff-body);
+      font-size: var(--fs-body);
+      line-height: 1.5;
+      color: var(--c-secondary);
+      background: #E2E8F0;
+    }
+
+    /* ============================================================
+       PAGE — A4
+       ============================================================ */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      margin: 20px auto;
+      padding: var(--page-py) var(--page-px);
+      background: var(--c-bg);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 8px 24px rgba(0, 0, 0, .06);
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    .header {
+      text-align: center;
+      padding-bottom: var(--sp-3);
+      border-bottom: 2px solid var(--c-primary);
+      margin-bottom: var(--sp-3);
+    }
+
+    .header__name {
+      font-family: var(--ff-heading);
+      font-size: var(--fs-name);
+      font-weight: 700;
+      color: var(--c-primary);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .header__jobtitle {
+      font-family: var(--ff-heading);
+      font-size: var(--fs-title);
+      font-weight: 500;
+      color: var(--c-accent);
+      letter-spacing: 0.3px;
+      margin-bottom: var(--sp-2);
+    }
+
+    .header__contact {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--sp-1) 0;
+      font-size: var(--fs-small);
+      color: var(--c-muted);
+    }
+
+    .header__contact span {
+      white-space: nowrap;
+    }
+
+    .header__sep {
+      display: inline-block;
+      width: 3px;
+      height: 3px;
+      background: var(--c-border);
+      border-radius: 50%;
+      margin: 0 var(--sp-2);
+      vertical-align: middle;
+    }
+
+    /* ============================================================
+       SECTIONS
+       ============================================================ */
+    .section {
+      margin-bottom: 10px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section__title {
+      font-family: var(--ff-heading);
+      font-size: var(--fs-section);
+      font-weight: 700;
+      color: var(--c-accent);
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--c-border-light);
+      margin-bottom: 6px;
+    }
+
+    /* ============================================================
+       RINGKASAN
+       ============================================================ */
+    .summary p {
+      color: var(--c-secondary);
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       PENDIDIKAN
+       ============================================================ */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .edu__degree {
+      font-family: var(--ff-heading);
+      font-weight: 600;
+      color: var(--c-primary);
+      font-size: var(--fs-body);
+    }
+
+    .edu__status {
+      font-size: var(--fs-small);
+      color: var(--c-muted);
+      font-style: italic;
+    }
+
+    .edu__univ {
+      font-size: var(--fs-small);
+      color: var(--c-muted);
+    }
+
+    /* ============================================================
+       PROYEK
+       ============================================================ */
+    .project {
+      margin-bottom: 7px;
+    }
+
+    .project:last-child {
+      margin-bottom: 0;
+    }
+
+    .project__title {
+      font-family: var(--ff-heading);
+      font-weight: 600;
+      font-size: var(--fs-body);
+      color: var(--c-primary);
+      margin-bottom: 1px;
+    }
+
+    .project__list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .project__list li {
+      position: relative;
+      padding-left: 12px;
+      margin-bottom: 0.5px;
+      color: var(--c-secondary);
+      line-height: 1.45;
+    }
+
+    .project__list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 3px;
+      height: 3px;
+      background: var(--c-accent);
+      border-radius: 50%;
+    }
+
+    /* ============================================================
+       TAGS (Keahlian, Tools)
+       ============================================================ */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: var(--fs-small);
+      font-family: var(--ff-body);
+      font-weight: 500;
+      color: var(--c-accent);
+      background: var(--c-accent-light);
+      padding: 1.5px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       BOTTOM 2-COL
+       ============================================================ */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 var(--sp-6);
+    }
+
+    /* Bahasa */
+    .lang-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .lang-list li {
+      font-size: var(--fs-body);
+      color: var(--c-secondary);
+      margin-bottom: 1px;
+    }
+
+    .lang-list li strong {
+      font-family: var(--ff-heading);
+      font-weight: 600;
+      color: var(--c-primary);
+    }
+
+    /* Kekuatan */
+    .strength-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .strength-list li {
+      font-size: var(--fs-body);
+      margin-bottom: 1px;
+      position: relative;
+      padding-left: 12px;
+    }
+
+    .strength-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 3px;
+      height: 3px;
+      background: var(--c-accent);
+      border-radius: 50%;
+    }
+
+    .strength-list li strong {
+      font-family: var(--ff-heading);
+      font-weight: 600;
+      color: var(--c-primary);
+    }
+
+    .strength-list li span {
+      color: var(--c-muted);
+      font-size: var(--fs-small);
+    }
+
+    /* ============================================================
+       PRINT — A4 PDF
+       ============================================================ */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        min-height: auto;
+        max-height: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+      <h1 class="header__name">Rachmad Akbar</h1>
+      <div class="header__jobtitle">Freelance Digital Marketing</div>
+      <div class="header__contact">
+        <span>Rembang, Jawa Tengah</span>
+        <span class="header__sep"></span>
+        <span>0882-0083-21724</span>
+        <span class="header__sep"></span>
+        <span>rahmad26akbar@gmail.com</span>
+        <span class="header__sep"></span>
+        <span>IG: @username</span>
+        <span class="header__sep"></span>
+        <span>TikTok: @username</span>
+      </div>
+    </header>
+
+    <!-- ==================== RINGKASAN ==================== -->
+    <section class="section summary">
+      <h2 class="section__title">Ringkasan Profesional</h2>
+      <p>Content Creator dan Digital Marketing Specialist dengan fokus pada Social Media Management, Affiliate
+        Marketing, dan Copywriting untuk platform Instagram dan TikTok. Menguasai Content Planning, Video Editing, serta
+        Prompt Engineering dan AI Tools untuk mengoptimalkan proses produksi konten dan strategi pemasaran digital.</p>
+    </section>
+
+    <!-- ==================== PENDIDIKAN ==================== -->
+    <section class="section">
+      <h2 class="section__title">Pendidikan</h2>
+      <div class="edu-row">
+        <div class="edu__degree">S1 Ilmu Al-Qur'an dan Tafsir</div>
+        <div class="edu__status">Masih Aktif</div>
+      </div>
+      <div class="edu__univ">Universitas Ma'had Aly Nurussalam Mubarok</div>
+    </section>
+
+    <!-- ==================== PROYEK ==================== -->
+    <section class="section">
+      <h2 class="section__title">Proyek</h2>
+
+      <div class="project">
+        <div class="project__title">Content Creator, Social Media Management — Instagram</div>
+        <ul class="project__list">
+          <li>Memproduksi konten carousel Instagram secara konsisten untuk membangun engagement audiens</li>
+          <li>Menyusun content calendar bulanan sebagai fondasi content planning yang terstruktur dan terjadwal</li>
+          <li>Menulis copywriting caption yang persuasif, disesuaikan dengan persona dan kebutuhan target audiens</li>
+          <li>Menganalisis tren media sosial secara rutin untuk menjaga relevansi dan daya saing konten</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="project__title">Affiliate Marketing, Content Creator — TikTok</div>
+        <ul class="project__list">
+          <li>Membangun dan mengelola konten affiliate marketing di TikTok dari perencanaan hingga publikasi</li>
+          <li>Mengeksekusi video editing menggunakan CapCut, termasuk cutting, transisi, teks, dan audio sync</li>
+          <li>Menerapkan strategi konten berbasis tren untuk memperluas jangkauan audiens organik</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="project__title">Digital Marketing Tools, AI, dan Otomatisasi</div>
+        <ul class="project__list">
+          <li>Mendesain visual konten media sosial menggunakan Canva, termasuk feed, story, dan thumbnail</li>
+          <li>Memanfaatkan ChatGPT dan AI Tools untuk riset konten, penulisan copy, dan otomatisasi alur kerja</li>
+          <li>Mengembangkan prompt engineering untuk menghasilkan output AI yang akurat, efisien, dan konsisten</li>
+          <li>Membangun AI Agent sederhana untuk mendukung workflow digital marketing harian</li>
+          <li>Mengelola proyek konten menggunakan Git dan GitHub untuk version control dan kolaborasi tim</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== KEAHLIAN ==================== -->
+    <section class="section">
+      <h2 class="section__title">Keahlian</h2>
+      <div class="tags">
+        <span class="tag">Digital Marketing</span>
+        <span class="tag">Content Creator</span>
+        <span class="tag">Social Media Management</span>
+        <span class="tag">Affiliate Marketing</span>
+        <span class="tag">Content Planning</span>
+        <span class="tag">Content Calendar</span>
+        <span class="tag">Copywriting</span>
+        <span class="tag">Video Editing</span>
+        <span class="tag">SEO</span>
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">Creative Thinking</span>
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Communication</span>
+      </div>
+    </section>
+
+    <!-- ==================== TOOLS ==================== -->
+    <section class="section">
+      <h2 class="section__title">Tools</h2>
+      <div class="tags">
+        <span class="tag">Canva</span>
+        <span class="tag">CapCut</span>
+        <span class="tag">ChatGPT</span>
+        <span class="tag">AI Tools</span>
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">Microsoft Office</span>
+        <span class="tag">Google Workspace</span>
+      </div>
+    </section>
+
+    <!-- ==================== BAHASA + KEKUATAN ==================== -->
+    <div class="bottom-grid">
+
+      <section class="section">
+        <h2 class="section__title">Bahasa</h2>
+        <ul class="lang-list">
+          <li><strong>Bahasa Indonesia</strong> — Aktif</li>
+          <li><strong>Bahasa Inggris</strong> — Pasif</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Kekuatan</h2>
+        <ul class="strength-list">
+          <li><strong>Fast Learner</strong> — <span>Cepat menguasai tools dan platform baru secara mandiri</span></li>
+          <li><strong>Creative Thinking</strong> — <span>Menghasilkan ide konten orisinal dan relevan</span></li>
+          <li><strong>Problem Solving</strong> — <span>Mencari solusi mandiri dalam lingkungan remote work</span></li>
+          <li><strong>Communication</strong> — <span>Menyampaikan ide secara jelas lewat tulisan dan visual</span></li>
+        </ul>
+      </section>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
